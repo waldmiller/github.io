@@ -105,7 +105,7 @@
 
   </div>
 
-  <script>
+ <script>
     // Date
     document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
 
@@ -133,7 +133,6 @@
       }
     }
 
-    // NEWS FEEDS via rss2json
     function timeAgo(dateStr) {
       const diff = (Date.now() - new Date(dateStr)) / 1000;
       if (diff < 3600) return Math.floor(diff/60) + 'm ago';
@@ -144,17 +143,23 @@
     async function loadFeed(feedId, rssUrl, maxItems = 5) {
       const el = document.getElementById(feedId);
       try {
-        const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&count=${maxItems}`;
-        const res = await fetch(api);
+        const proxy = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
+        const res = await fetch(proxy);
         const data = await res.json();
-        if (!data.items || data.items.length === 0) throw new Error('No items');
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(data.contents, 'text/xml');
+        const items = Array.from(xml.querySelectorAll('item')).slice(0, maxItems);
+        if (items.length === 0) throw new Error('No items');
+        const feedTitle = xml.querySelector('channel > title')?.textContent || '';
         let html = '';
-        data.items.forEach(item => {
-          const source = data.feed.title || '';
-          const ago = item.pubDate ? timeAgo(item.pubDate) : '';
+        items.forEach(item => {
+          const title = item.querySelector('title')?.textContent || '';
+          const link = item.querySelector('link')?.textContent || '#';
+          const pubDate = item.querySelector('pubDate')?.textContent || '';
+          const ago = pubDate ? timeAgo(pubDate) : '';
           html += `<div class="news-item">
-            <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
-            <div class="news-meta">${source} · ${ago}</div>
+            <a href="${link}" target="_blank" rel="noopener">${title}</a>
+            <div class="news-meta">${feedTitle} · ${ago}</div>
           </div>`;
         });
         el.innerHTML = html;
@@ -164,17 +169,9 @@
     }
 
     loadWeather();
-
-    // Financial
     loadFeed('feed-financial', 'https://feeds.content.dowjones.io/public/rss/mw_realtimeheadlines');
-
-    // Politics
     loadFeed('feed-politics', 'https://feeds.npr.org/1014/rss.xml');
-
-    // Bengals + Notre Dame (ESPN)
     loadFeed('feed-football', 'https://www.espn.com/espn/rss/nfl/news');
-
-    // Reds
     loadFeed('feed-reds', 'https://www.espn.com/espn/rss/mlb/news');
 
   </script>
