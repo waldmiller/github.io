@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paul's Dashboard</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f1117;
+      color: #e0e0e0;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    h1 { color: #ffffff; font-size: 1.6rem; margin-bottom: 0.2rem; }
+    .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .card {
+      background: #1a1d27;
+      border: 1px solid #2a2d3a;
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+    }
+    .card h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin: 0 0 0.8rem 0; }
+    .card p { color: #ccc; font-size: 0.95rem; line-height: 1.5; margin: 0; }
+    .tag {
+      display: inline-block;
+      background: #2a2d3a;
+      color: #aaa;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      margin: 0.2rem 0.2rem 0 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Paul's Dashboard</h1>
+  <p class="subtitle">A personal starting point — built on GitHub Pages</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>📰 Industry Reading</h2>
+      <p>Can manufacturing, materials, coatings — feeds coming soon.</p>
+    </div>
+
+    <div class="card">
+      <h2>📌 Focus Areas</h2>
+      <span class="tag">Metal Packaging</span>
+      <span class="tag">Coatings</span>
+      <span class="tag">Materials</span>
+      <span class="tag">AI Tools</span>
+    </div>
+
+    <div class="card">
+      <h2>🔗 Quick Links</h2>
+      <p><a href="https://github.com/waldmiller" style="color:#7b9fff;">GitHub Profile</a></p>
+    </div>
+
+    <div class="card">
+      <h2>📅 Last Updated</h2>
+      <p id="date"></p>
+      <script>document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});</script>
+    </div>
+
+  </div>
+
+</body>
+</html>
